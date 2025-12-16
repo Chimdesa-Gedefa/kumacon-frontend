@@ -1,0 +1,7 @@
+make it apply the follow ing on my code....to be consistency and brand of my website text-slate-600 dark:text-slate-300 space-y-6 text-lg leading-relaxed font-light...our font Astronomus
+and our heading    <h2 className="text-4xl md:text-5xl font-serif text-blue-900 dark:text-white mb-6">
+Trusted Partners in <span className="text-amber-500">Development</span>
+</h2>
+Hero Section much smaller (about half the previous height) and removed the complex background animations to keep it static, clear, and professional, focusing on the bridge image.
+Animation color overlay for our pages the same as a home page.
+remove background square shapes if there.

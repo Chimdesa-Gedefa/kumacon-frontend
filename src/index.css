@@ -1,0 +1,269 @@
+/* ============================================================
+   1. Import Font
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   2. Root Variables + Global Typography
+   ============================================================ */
+@layer base {
+  html {
+    font-family: 'Outfit', 'Century Gothic', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 15% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+    --primary: 220 70% 25%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 220 60% 35%;
+    --primary-dark: 220 80% 15%;
+    --secondary: 210 15% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 10% 95%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 45 90% 55%;
+    --accent-foreground: 220 70% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 70% 25%;
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 70% 25%), hsl(220 60% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 25% / 0.95), hsl(220 60% 35% / 0.9));
+    --gradient-accent: linear-gradient(135deg, hsl(45 90% 55%), hsl(40 95% 60%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(220 70% 25% / 0.08);
+    --shadow-md: 0 4px 16px hsl(220 70% 25% / 0.12);
+    --shadow-lg: 0 8px 32px hsl(220 70% 25% / 0.16);
+    --shadow-xl: 0 12px 48px hsl(220 70% 25% / 0.20);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* DARK MODE */
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 0 0% 95%;
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 220 60% 55%;
+    --primary-foreground: 220 70% 10%;
+    --secondary: 210 15% 25%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 45 90% 60%;
+    --accent-foreground: 220 70% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 220 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 font-light;
+    font-family: 'Outfit', 'Century Gothic', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Outfit', 'Century Gothic', sans-serif;
+    @apply font-medium;
+  }
+
+  /* HERO PATTERN */
+  .hero-pattern {
+    background-image:
+      linear-gradient(30deg, hsl(220 70% 25% / 0.05) 12%, transparent 12.5%, transparent 87%, hsl(220 70% 25% / 0.05) 87.5%, hsl(220 70% 25% / 0.05)),
+      linear-gradient(150deg, hsl(220 70% 25% / 0.05) 12%, transparent 12.5%, transparent 87%, hsl(220 70% 25% / 0.05) 87.5%, hsl(220 70% 25% / 0.05)),
+      linear-gradient(30deg, hsl(220 70% 25% / 0.05) 12%, transparent 12.5%, transparent 87%, hsl(220 70% 25% / 0.05) 87.5%, hsl(220 70% 25% / 0.05)),
+      linear-gradient(150deg, hsl(220 70% 25% / 0.05) 12%, transparent 12.5%, transparent 87%, hsl(220 70% 25% / 0.05) 87.5%, hsl(220 70% 25% / 0.05));
+    background-size: 80px 140px;
+  }
+
+  /* SECTION GRID PATTERN */
+  .section-pattern {
+    background-image:
+      linear-gradient(90deg, hsl(220 10% 95%) 1px, transparent 1px),
+      linear-gradient(hsl(220 10% 95%) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+/* ============================================================
+   3. GLOBAL BRANDING ANIMATED OVERLAY
+   ============================================================ */
+.brand-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-overlay::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center,
+    hsl(210 80% 60% / 0.12),
+    transparent 70%
+  );
+  animation: brandWaterFlow 16s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.brand-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    hsl(220 70% 25% / 0.05),
+    hsl(220 60% 35% / 0.05)
+  );
+  animation: brandGridMove 20s linear infinite;
+  background-size: 180px 180px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes brandWaterFlow {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes brandGridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 600px 300px; }
+}
+
+/* ============================================================
+   4. EXTRA UTILITIES
+   ============================================================ */
+
+/* Typography utilities */
+.text-brand {
+  font-family: 'Outfit', 'Century Gothic', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.text-brand-strong {
+  font-weight: 600;
+  color: hsl(220 70% 25%);
+}
+
+.text-brand-light {
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Section titles */
+.section-title {
+  @apply text-3xl md:text-4xl font-medium text-primary;
+  font-family: 'Outfit', 'Century Gothic', sans-serif;
+}
+
+.section-subtitle {
+  @apply text-lg md:text-xl text-secondary;
+  font-family: 'Outfit', 'Century Gothic', sans-serif;
+}
+
+/* Brand gradient */
+.bg-brand-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(220 70% 25%),
+    hsl(210 70% 45%)
+  );
+}
+
+/* Water ripple animation */
+.water-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.water-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 2%, transparent 60%);
+  animation: rippleMove 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rippleMove {
+  0% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.4); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 0.35; }
+}
+
+/* ============================================================
+   5. Animation Utilities (Your originals preserved)
+   ============================================================ */
+@layer utilities {
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-scroll { animation: scroll 80s linear infinite; }
+
+  @keyframes ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-ticker { animation: ticker 40s linear infinite; white-space: nowrap; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee { display: flex; white-space: nowrap; overflow: hidden; }
+  .animate-marquee-content { display: flex; animation: marquee 20s linear infinite; min-width: 100%; }
+
+  .hover-pause:hover .animate-marquee-content,
+  .hover-pause:hover .animate-scroll {
+    animation-play-state: paused;
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-100 { transition-delay: 100ms; }
+  .delay-200 { transition-delay: 200ms; }
+  .delay-300 { transition-delay: 300ms; }
+}
