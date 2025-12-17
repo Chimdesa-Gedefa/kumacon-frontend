@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios"; 
+import { supabase } from "../supabaseClient"; // ✅ Import Supabase Client
 import { CheckCircle2, Award, Eye, Target, Briefcase } from "lucide-react";
 import RevealOnScroll from "./RevealOnScroll"; 
 import defaultImg from "@/assets/team-engineers.jpg"; 
 import "@/index.css";
-import SectionTitle from "./SectionTitle"; // ✅ Reuse
+// import SectionTitle from "./SectionTitle"; 
 
 const About = () => {
   const [data, setData] = useState({
@@ -14,28 +14,61 @@ const About = () => {
     image: ""
   });
 
+  // ✅ 1. Get your Project URL from environment variables for Images
+  const PROJECT_URL = import.meta.env.VITE_SUPABASE_URL || process.env.REACT_APP_SUPABASE_URL;
+
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchAboutData = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/about");
-        // Ensure we handle empty responses gracefully
-        if (res.data) {
+        // ✅ 2. Fetch from Supabase instead of localhost
+        // We order by 'id' descending to get the most recent entry
+        const { data: aboutData, error } = await supabase
+          .from('company_about')
+          .select('*')
+          .order('id', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error) {
+          console.error("Error fetching data:", error);
+        }
+
+        if (aboutData) {
             setData(prev => ({
-                ...prev, // Keep defaults if API fields are missing
-                ...res.data
+                ...prev, 
+                ...aboutData
             }));
         }
       } catch (err) {
-        console.error("Error fetching About Us content:", err);
+        console.error("Unexpected error:", err);
       }
     };
-    fetchData();
+
+    fetchAboutData();
   }, []);
+
+  // ✅ 3. Helper to construct the Image URL
+  const getImageUrl = (imagePath) => {
+    if (!imagePath) return defaultImg;
+    
+    // If the path already contains http (external link), use it
+    if (imagePath.startsWith('http')) return imagePath;
+
+    // Supabase Storage Logic:
+    // Your DB says: "/uploads/image.jpg"
+    // We need: "https://[PROJECT_ID].supabase.co/storage/v1/object/public/uploads/image.jpg"
+    
+    // Clean the path (remove leading slash or '/uploads/' if your bucket structure differs)
+    const cleanPath = imagePath.replace('/uploads/', ''); 
+    
+    // Construct full URL
+    return `${PROJECT_URL}/storage/v1/object/public/uploads/${cleanPath}`;
+  };
 
   const renderDescription = () => {
     if (!data.description) return (
       <p className="text-justify">
-        KUMACON Construction One Member PLC is a premier engineering and construction firm based in Addis Ababa, committed to developing high-quality infrastructure throughout Ethiopia.
+        KUMACON Construction One Member PLC is a premier engineering and construction firm based in Addis Ababa...
       </p>
     );
 
@@ -82,11 +115,12 @@ const About = () => {
 
           <RevealOnScroll delay={200}>
             <div className="relative h-full min-h-[500px]">
-              {/* Image Logic: Checks API image first, falls back to import */}
+              {/* ✅ 4. Use the new Image Helper */}
               <img 
-                src={data.image ? `http://localhost:5000${data.image}` : defaultImg} 
+                src={getImageUrl(data.image)} 
                 alt="About KUMACON" 
                 className="w-full h-full object-cover rounded-sm shadow-2xl"
+                onError={(e) => { e.target.src = defaultImg; }} // Fallback if link is broken
               />
               <div className="absolute -bottom-6 -left-6 w-24 h-24 bg-blue-900 dark:bg-blue-700 z-[-1]"></div>
               <div className="absolute -top-6 -right-6 w-24 h-24 border-2 border-amber-500 z-[-1]"></div>
@@ -95,7 +129,8 @@ const About = () => {
 
         </div>
 
-        {/* Static Grid Section */}
+        {/* Static Grid Section (Vision/Mission) */}
+        {/* Note: If you want these dynamic later, you can fetch from the 'about_info' table */}
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mt-12 border-t border-slate-100 dark:border-slate-800 pt-16">
           <RevealOnScroll delay={0}>
             <div className="group relative bg-slate-50 dark:bg-slate-900 p-8 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 h-full">
